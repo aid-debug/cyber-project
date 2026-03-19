@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Threat Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body { margin:0; font-family:'Inter',sans-serif; background:#0b0b0b; color:#eaeaea; cursor:none; overflow-x:hidden; }
+
+.cursor { width:20px;height:20px;border:2px solid #ff7a00;border-radius:50%;position:fixed;pointer-events:none;transform:translate(-50%,-50%);z-index:9999; }
+
+header { padding:100px 20px 60px; text-align:center; }
+header h1 { font-size:3.8em; }
+header p { color:#aaa; }
+
+nav { position:sticky; top:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); display:flex; justify-content:center; padding:12px; }
+nav a { color:#ff7a00; margin:0 15px; text-decoration:none; }
+
+.container { max-width:1200px; margin:auto; padding:30px; }
+
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+
+.card { background:#141414; padding:25px; border-radius:14px; border:1px solid rgba(255,255,255,0.05); transition:.4s; }
+.card:hover { transform:translateY(-8px) scale(1.03); border-color:#ff7a00; }
+
+.reveal { opacity:0; transform:translateY(40px); transition:.8s; }
+.reveal.active { opacity:1; transform:translateY(0); }
+
+h2 { margin-top:40px; }
+h3 { color:#ff7a00; }
+
+.stats { display:flex; justify-content:space-around; text-align:center; margin-top:30px; }
+.stat { font-size:2em; color:#ff7a00; }
+
+.simulation { background:#111; padding:20px; border-radius:12px; text-align:center; }
+button { background:#ff7a00; border:none; padding:10px 18px; color:#fff; border-radius:6px; cursor:pointer; }
+
+footer { text-align:center; padding:30px; color:#666; }
+</style>
+</head>
+
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<header class="reveal">
+<h1>Cyber Threat Intelligence</h1>
+<p>Анализ угроз, механизмов атак и защиты</p>
+</header>
+
+<nav>
+<a href="#threats">Угрозы</a>
+<a href="#stats">Статистика</a>
+<a href="#simulation">Симуляция</a>
+<a href="#defense">Защита</a>
+<a href="#conclusion">Вывод</a>
+</nav>
+
+<div class="container">
+
+<section id="threats">
+<h2>Типы угроз</h2>
+<div class="grid">
+
+<div class="card reveal">
+<h3>Trojans</h3>
+<p>Троянские программы маскируются под безопасные приложения. После запуска они открывают доступ злоумышленнику, позволяя управлять системой, воровать данные и устанавливать другое вредоносное ПО.</p>
+</div>
+
+<div class="card reveal">
+<h3>Ransomware</h3>
+<p>Вымогатели шифруют файлы пользователя или компании и требуют оплату за их восстановление. Часто используются в атаках на бизнес и государственные структуры.</p>
+</div>
+
+<div class="card reveal">
+<h3>Spyware</h3>
+<p>Шпионские программы собирают конфиденциальную информацию: пароли, банковские данные, историю активности пользователя.</p>
+</div>
+
+<div class="card reveal">
+<h3>Worms</h3>
+<p>Черви распространяются автоматически через сеть и могут заражать большое количество устройств без участия пользователя.</p>
+</div>
+
+<div class="card reveal">
+<h3>Keyloggers</h3>
+<p>Отслеживают нажатия клавиш и передают злоумышленникам логины и пароли пользователя.</p>
+</div>
+
+</div>
+</section>
+
+<section id="stats">
+<h2>Статистика</h2>
+<div class="stats reveal">
+<div><div class="stat">90%</div><p>атак через действия пользователя</p></div>
+<div><div class="stat">5 сек</div><p>интервал атак в мире</p></div>
+<div><div class="stat">#1</div><p>угроза — ransomware</p></div>
+</div>
+</section>
+
+<section id="simulation">
+<h2>Симуляция атаки</h2>
+<div class="simulation reveal">
+<p id="status">Система в безопасности</p>
+<button onclick="attack()">Запустить атаку</button>
+</div>
+</section>
+
+<section id="defense">
+<h2>Методы защиты</h2>
+<div class="grid">
+
+<div class="card reveal">
+<h3>Антивирус</h3>
+<p>Современные антивирусные программы способны обнаруживать и устранять большинство угроз в реальном времени.</p>
+</div>
+
+<div class="card reveal">
+<h3>Обновления</h3>
+<p>Регулярные обновления системы закрывают уязвимости, через которые вирусы могут проникать.</p>
+</div>
+
+<div class="card reveal">
+<h3>Резервные копии</h3>
+<p>Позволяют восстановить данные даже в случае атаки вымогателей.</p>
+</div>
+
+<div class="card reveal">
+<h3>Осведомленность</h3>
+<p>Пользователь — главный фактор безопасности. Осторожность снижает риск заражения.</p>
+</div>
+
+</div>
+</section>
+
+<section id="conclusion">
+<h2>Заключение</h2>
+<div class="card reveal">
+<p>Компьютерные вирусы представляют серьёзную угрозу для пользователей и организаций. Однако большинство атак происходит из-за человеческого фактора. Использование современных средств защиты и соблюдение базовых правил безопасности позволяет значительно снизить риск заражения. Таким образом, ключ к безопасности — это сочетание технологий и осознанного поведения пользователя.</p>
+</div>
+</section>
+
+</div>
+
+<footer>
+<p>Cyber Security Project | Final Version</p>
+</footer>
+
+<script>
+const cursor=document.getElementById('cursor');
+document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';});
+
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('active');});});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+function attack(){
+const status=document.getElementById('status');
+status.innerText='⚠ Система заражена...';
+setTimeout(()=>{status.innerText='🔐 Файлы зашифрованы';},1500);
+setTimeout(()=>{status.innerText='💰 Требуется выкуп';},3000);
+}
+</script>
+
+</body>
+</html>
